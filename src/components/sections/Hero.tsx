@@ -40,7 +40,7 @@ export function Hero({ resumeAvailable }: { resumeAvailable: boolean }) {
     >
       <div className="grid-fade absolute inset-0" />
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+        className="hero-glow pointer-events-none absolute -top-40 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--color-primary), transparent 70%)" }}
       />
 

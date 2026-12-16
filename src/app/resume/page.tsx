@@ -49,7 +49,7 @@ export default function ResumePage() {
       <Navbar />
       <ResumeMotion>
         <div className="resume-page-inner mx-auto max-w-[900px] px-4 pb-14 pt-28 sm:px-6 lg:px-8">
-          <div className="resume-page-toolbar mb-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end print:hidden">
+          <div className="resume-page-toolbar mb-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--resume-accent)]">
                 Professional profile
@@ -58,8 +58,8 @@ export default function ResumePage() {
                 HTML resume · {SITE.name}
               </p>
             </div>
-            <ResumeActions downloadAvailable={downloadAvailable} />
           </div>
+          <ResumeActions downloadAvailable={downloadAvailable} />
 
           <article className="resume-sheet">
             <ResumeHeader />

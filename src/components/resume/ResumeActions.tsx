@@ -1,12 +1,52 @@
 "use client";
 
-import { ArrowLeft, Download, Mail, Printer } from "lucide-react";
-import { SITE } from "@/constants/data";
+import { useState } from "react";
+import { ArrowLeft, Check, Copy, Download, Mail, Printer, Share2 } from "lucide-react";
+import { SITE, SITE_URL } from "@/constants/data";
 import Link from "next/link";
 
 export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolean }) {
+  const [feedback, setFeedback] = useState<{ message: string; error: boolean } | null>(null);
+
+  const copyResumeLink = async () => {
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) {
+        throw new Error("Clipboard access requires a secure browser context.");
+      }
+      await navigator.clipboard.writeText(`${SITE_URL}/resume`);
+      setFeedback({ message: "Resume link copied.", error: false });
+    } catch (error) {
+      console.error("Could not copy the resume link:", error);
+      setFeedback({
+        message: "Could not copy automatically. Copy the page URL from your browser.",
+        error: true,
+      });
+    }
+  };
+
+  const shareResume = async () => {
+    const url = `${SITE_URL}/resume`;
+    if (!navigator.share) {
+      await copyResumeLink();
+      return;
+    }
+
+    try {
+      await navigator.share({
+        title: `${SITE.name} — ${SITE.role}`,
+        text: `Resume of ${SITE.name}`,
+        url,
+      });
+      setFeedback({ message: "Resume shared.", error: false });
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      console.error("Could not share the resume:", error);
+      setFeedback({ message: "Could not share the resume.", error: true });
+    }
+  };
+
   return (
-    <div className="resume-actions flex flex-wrap gap-3 print:hidden">
+    <div className="resume-actions print:hidden">
       <Link href="/" className="resume-action-secondary">
         <ArrowLeft size={17} aria-hidden="true" />
         Back to Portfolio
@@ -29,6 +69,28 @@ export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolea
         <Printer size={17} aria-hidden="true" />
         Print resume
       </button>
+      <button
+        type="button"
+        onClick={shareResume}
+        className="resume-action-secondary"
+        aria-label="Share resume"
+      >
+        <Share2 size={17} aria-hidden="true" />
+        Share
+      </button>
+      <button
+        type="button"
+        onClick={copyResumeLink}
+        className="resume-action-secondary"
+        aria-label="Copy resume link"
+      >
+        {feedback?.message === "Resume link copied." ? (
+          <Check size={17} aria-hidden="true" />
+        ) : (
+          <Copy size={17} aria-hidden="true" />
+        )}
+        Copy link
+      </button>
       {!downloadAvailable && (
         <p className="basis-full text-xs text-[var(--resume-muted)]">
           PDF download is unavailable until the original file is added at{" "}
@@ -38,6 +100,15 @@ export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolea
       <a href={`mailto:${SITE.email}`} className="resume-action-secondary">
         <Mail size={17} aria-hidden="true" /> Email Me
       </a>
+      {feedback && (
+        <p
+          className={`resume-action-feedback${feedback.error ? " is-error" : ""}`}
+          role={feedback.error ? "alert" : "status"}
+          aria-live="polite"
+        >
+          {feedback.message}
+        </p>
+      )}
     </div>
   );
 }

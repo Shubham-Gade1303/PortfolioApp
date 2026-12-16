@@ -12,6 +12,8 @@ import { Certifications } from "@/components/sections/Certifications";
 import { Services } from "@/components/sections/Services";
 import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
+import { GitHubDashboard } from "@/components/sections/GitHubDashboard";
+import { LeetCodeProfile } from "@/components/sections/LeetCodeProfile";
 import { RESUME_PDF_PATH } from "@/constants/data";
 
 export default function Home() {
@@ -32,6 +34,8 @@ export default function Home() {
         <Certifications />
         <Services />
         <Achievements />
+        <GitHubDashboard />
+        <LeetCodeProfile />
         <Contact />
       </main>
       <Footer />

@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { EXPERIENCE } from "@/constants/data";
+import { CareerTimeline } from "./CareerTimeline";
 
 export function Experience() {
   return (
@@ -38,6 +39,9 @@ export function Experience() {
             </RevealOnScroll>
           ))}
         </ol>
+        <div className="mt-16">
+          <CareerTimeline />
+        </div>
       </Container>
     </section>
   );

@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { CERTIFICATIONS } from "@/constants/data";
+import { CertificatePreviewModal } from "./CertificatePreviewModal";
 
 export function Certifications() {
   return (
@@ -20,8 +21,20 @@ export function Certifications() {
                   {cert.name}
                 </h3>
                 <p className="mt-1 text-sm text-[var(--color-text-muted)]">{cert.issuer}</p>
+                {cert.issueDate && (
+                  <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+                    Issued: {cert.issueDate}
+                  </p>
+                )}
+                {cert.expiryDate && (
+                  <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                    Expires: {cert.expiryDate}
+                  </p>
+                )}
                 {cert.validity && (
-                  <p className="mt-2 font-mono text-xs text-[var(--color-text-muted)]">{cert.validity}</p>
+                  <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
+                    Validity: {cert.validity}
+                  </p>
                 )}
                 {cert.skills && (
                   <ul className="mt-3 flex flex-wrap gap-2">
@@ -32,6 +45,24 @@ export function Certifications() {
                     ))}
                   </ul>
                 )}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <CertificatePreviewModal certification={cert} />
+                  {cert.credentialUrl && (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action"
+                    >
+                      Verify Credential
+                    </a>
+                  )}
+                  {!cert.certificateImage && !cert.credentialUrl && (
+                    <p className="text-xs text-[var(--color-text-muted)]">
+                      Certificate image and verification link not provided.
+                    </p>
+                  )}
+                </div>
               </GlassCard>
             </RevealOnScroll>
           ))}

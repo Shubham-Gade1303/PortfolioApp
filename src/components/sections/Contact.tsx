@@ -86,7 +86,7 @@ export function Contact() {
     <section id="contact" className="py-24">
       <Container>
         <SectionHeading
-          index="09."
+          index="11."
           label="contact"
           title="Let's build something"
           description="Open to Java Developer, Spring Boot Developer, Backend Developer and Java Full Stack Developer opportunities."

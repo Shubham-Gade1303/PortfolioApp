@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { Container } from "@/components/ui/Container";
@@ -10,6 +12,11 @@ import { ACADEMIC_PROJECTS, PROJECTS } from "@/constants/data";
 import type { Project } from "@/types";
 import { ProjectDetailsModal } from "./ProjectDetailsModal";
 import { ProjectVisual } from "./ProjectVisual";
+import {
+  ProjectFilters,
+  projectMatchesCategory,
+  type ProjectCategory,
+} from "@/components/projects/ProjectFilters";
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -81,6 +88,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 Live Demo <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
+            <Link href={`/projects/${project.slug}`} className="project-action">
+              Case Study <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
             <button type="button" onClick={() => setDetailsOpen(true)} className="project-action">
               <Eye size={14} aria-hidden="true" /> View Details
             </button>
@@ -93,6 +103,30 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
+  const [selectedCategory, setSelectedCategory] =
+    useState<ProjectCategory>("All Projects");
+  const reduceMotion = useReducedMotion();
+  const projects = [...PROJECTS, ...ACADEMIC_PROJECTS];
+  const counts: Record<ProjectCategory, number> = {
+    "All Projects": projects.length,
+    Java: projects.filter((project) => projectMatchesCategory(project, "Java")).length,
+    "Spring Boot": projects.filter((project) =>
+      projectMatchesCategory(project, "Spring Boot")
+    ).length,
+    "Full Stack": projects.filter((project) =>
+      projectMatchesCategory(project, "Full Stack")
+    ).length,
+    "Artificial Intelligence": projects.filter((project) =>
+      projectMatchesCategory(project, "Artificial Intelligence")
+    ).length,
+    Algorithms: projects.filter((project) =>
+      projectMatchesCategory(project, "Algorithms")
+    ).length,
+  };
+  const visibleProjects = projects.filter((project) =>
+    projectMatchesCategory(project, selectedCategory)
+  );
+
   return (
     <section id="projects" className="py-20 sm:py-24">
       <Container>
@@ -100,22 +134,38 @@ export function Projects() {
           index="03."
           label="projects"
           title="Selected projects"
-          description="Full-stack applications, backend services and technical projects built with Java and modern web technologies."
+          description="Browse full-stack applications, backend services and technical projects by technology."
         />
 
-        <div className="grid min-w-0 gap-5 lg:grid-cols-2">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
+        <ProjectFilters
+          selected={selectedCategory}
+          counts={counts}
+          onSelect={setSelectedCategory}
+        />
 
-        <div className="mt-14">
-          <h3 className="mb-5 text-xl font-semibold">Academic project</h3>
-          <div className="grid min-w-0 gap-5 lg:grid-cols-2">
-            {ACADEMIC_PROJECTS.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
+        <p className="sr-only" aria-live="polite">
+          Showing {visibleProjects.length} projects in the {selectedCategory} category.
+        </p>
+        <div className="grid min-w-0 gap-5 lg:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                transition={{ duration: reduceMotion ? 0 : 0.18 }}
+              >
+                <ProjectCard project={project} index={index} />
+              </motion.div>
             ))}
-          </div>
+          </AnimatePresence>
+          {visibleProjects.length === 0 && (
+            <p className="text-sm text-[var(--color-text-muted)]">
+              No projects match this category yet.
+            </p>
+          )}
         </div>
       </Container>
     </section>

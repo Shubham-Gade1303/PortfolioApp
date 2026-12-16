@@ -7,6 +7,7 @@ import type {
   ServiceItem,
   Highlight,
   SocialLink,
+  CareerMilestone,
 } from "@/types";
 
 export const SITE_URL = "https://portfolio-app-one-rose.vercel.app";
@@ -14,6 +15,7 @@ export const RESUME_PDF_PATH = "/resume.pdf";
 export const PROFILE_IMAGE_PATH = "/profile.png";
 export const PORTFOLIO_LEETCODE_URL = "https://leetcode.com/u/Shubham-Gade1303/";
 export const RESUME_LEETCODE_URL = "https://leetcode.com/u/evofox13";
+export const GITHUB_USERNAME = "Shubham-Gade1303";
 
 export const SITE = {
   name: "Shubham Gade",
@@ -43,10 +45,12 @@ export const FOOTER_LINKS = [
   { label: "Education", href: "#education" },
   { label: "Certifications", href: "#certifications" },
   { label: "Services", href: "#services" },
+  { label: "GitHub", href: "#github" },
+  { label: "LeetCode", href: "#leetcode" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { name: "GitHub", url: "https://github.com/Shubham-Gade1303", icon: "Github" },
+  { name: "GitHub", url: `https://github.com/${GITHUB_USERNAME}`, icon: "Github" },
   { name: "LinkedIn", url: "https://linkedin.com/in/shubham-gade-a79905256", icon: "Linkedin" },
   { name: "LeetCode", url: PORTFOLIO_LEETCODE_URL, icon: "LeetCode" },
   { name: "Email", url: "mailto:shubhampgade2003@gmail.com", icon: "Mail" },
@@ -107,7 +111,88 @@ export const PROJECTS: Project[] = [
       "JWT authentication and role-based authorization for Admin, Principal and Teacher",
       "React dashboards, input validation and global exception handling",
     ],
+    solution:
+      "A React application communicates with a Spring Boot REST API. Requests pass through Spring Security and JWT authentication before controller, service, repository, and persistence layers.",
     architecture: "Layered backend architecture using Controller, Service, Repository, Entity and DTO components.",
+    databaseOverview:
+      "MySQL persistence through Spring Data JPA/Hibernate. The source includes entities for students, admissions, academic enrollment, attendance, marks, fees, classes, subjects, teachers, and users.",
+    apiOverview:
+      "Spring Web MVC controllers cover authentication, admissions, students, attendance, examinations, fees, academic results, teachers, and related school records.",
+    architectureComponents: [
+      {
+        id: "frontend",
+        name: "Frontend",
+        technology: "React.js",
+        description: "Provides the dashboards and user interface for school staff.",
+        x: 24,
+        y: 28,
+      },
+      {
+        id: "api",
+        name: "REST API",
+        technology: "Spring Web MVC",
+        description: "Carries HTTP requests from the React application to backend endpoints.",
+        x: 266,
+        y: 28,
+      },
+      {
+        id: "security",
+        name: "Authentication",
+        technology: "Spring Security · JWT",
+        description: "The JWT filter and security configuration authenticate requests and apply access rules.",
+        x: 508,
+        y: 28,
+      },
+      {
+        id: "controllers",
+        name: "Controller layer",
+        technology: "Spring Boot",
+        description: "Controller classes expose endpoints for school and student operations.",
+        x: 750,
+        y: 28,
+      },
+      {
+        id: "services",
+        name: "Service contracts",
+        technology: "Java",
+        description: "Service interfaces define application operations used by controllers.",
+        x: 750,
+        y: 170,
+      },
+      {
+        id: "implementations",
+        name: "Service implementations",
+        technology: "Java",
+        description: "Service implementation classes perform application-level operations.",
+        x: 508,
+        y: 170,
+      },
+      {
+        id: "repositories",
+        name: "Repository layer",
+        technology: "Spring Data JPA",
+        description: "Repository interfaces provide persistence access for the application entities.",
+        x: 266,
+        y: 170,
+      },
+      {
+        id: "persistence",
+        name: "ORM / persistence",
+        technology: "Hibernate · JPA",
+        description: "JPA entities and the ORM layer map application data to relational storage.",
+        x: 24,
+        y: 170,
+      },
+      {
+        id: "database",
+        name: "Database",
+        technology: "MySQL",
+        description: "Relational storage configured through the MySQL JDBC driver.",
+        x: 24,
+        y: 312,
+      },
+    ],
+    galleryDirectory: "school-erp",
     backendGithub: "https://github.com/Shubham-Gade1303/school-erp-backend",
     frontendGithub: "https://github.com/Shubham-Gade1303/school-erp-frontend",
     featured: true,
@@ -128,6 +213,7 @@ export const PROJECTS: Project[] = [
       "Backend deployment on Railway and frontend deployment on Vercel",
       "GitHub CI/CD integration",
     ],
+    galleryDirectory: "tailorhouse",
     featured: true,
   },
   {
@@ -143,6 +229,7 @@ export const PROJECTS: Project[] = [
       "Anthropic API integration",
       "JWT authentication and role-based access control",
     ],
+    galleryDirectory: "rag-system",
   },
   {
     slug: "route-suggestion-system",
@@ -158,6 +245,7 @@ export const PROJECTS: Project[] = [
       "Distance-based route calculation",
       "Traffic-based route optimization",
     ],
+    galleryDirectory: "route-system",
   },
   {
     slug: "personal-portfolio",
@@ -264,6 +352,55 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
+export const CAREER_MILESTONES: CareerMilestone[] = [
+  {
+    date: "January 2021",
+    title: "Started B.Tech",
+    organization: "DBATU University",
+    description: "Began a B.Tech in Computer Science and Engineering.",
+    technologies: ["Computer Science", "Programming"],
+  },
+  {
+    date: "June 2025",
+    title: "Completed B.Tech",
+    organization: "DBATU University",
+    description: "Completed a B.Tech in Computer Science and Engineering.",
+    technologies: ["Computer Science and Engineering"],
+  },
+  {
+    date: "April–October 2025",
+    title: "Software Development Internship",
+    organization: "CreazeOne Software · Pune",
+    description:
+      "Developed and maintained Java web applications, built and consumed REST APIs, and tested and debugged application flows.",
+    technologies: ["Java", "REST APIs", "Postman", "Git", "Agile/Scrum"],
+  },
+  {
+    date: "May–August 2026",
+    title: "TailorHouse Development",
+    organization: "TailorHouse",
+    description:
+      "Built a tailoring management application for customer orders, inventory, payment status, and delivery operations.",
+    technologies: ["Java", "Spring Boot", "Hibernate", "JPA", "MySQL", "React.js"],
+  },
+  {
+    date: "August–September 2026",
+    title: "School ERP Development",
+    organization: "School ERP System",
+    description:
+      "Developed a role-based school management application for student lifecycle and academic administration.",
+    technologies: ["Java", "Spring Boot", "Spring Security", "JWT", "JPA", "MySQL", "React.js"],
+  },
+  {
+    date: "August 2026–August 2028",
+    title: "Oracle Generative AI Professional Certification",
+    organization: "Oracle",
+    description:
+      "Certification covering Generative AI, agents, prompt engineering, LangChain, and Model Context Protocol.",
+    technologies: ["Generative AI", "AI Agents", "Prompt Engineering", "LangChain", "MCP"],
+  },
+];
+
 export const EDUCATION: EducationItem[] = [
   {
     degree: "B.Tech in Computer Science and Engineering",
@@ -289,6 +426,8 @@ export const CERTIFICATIONS: Certification[] = [
     name: "Oracle Generative AI Professional Certification",
     issuer: "Oracle",
     validity: "August 2026 – August 2028",
+    issueDate: "August 2026",
+    expiryDate: "August 2028",
     skills: ["Generative AI", "AI Agents", "Prompt Engineering", "LangChain", "Model Context Protocol"],
   },
 ];

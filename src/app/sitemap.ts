@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/constants/data";
+import { ACADEMIC_PROJECTS, PROJECTS, SITE_URL } from "@/constants/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const projectUrls = [...PROJECTS, ...ACADEMIC_PROJECTS].map((project) => ({
+    url: `${SITE_URL}/projects/${project.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   return [
     {
       url: SITE_URL,
@@ -15,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...projectUrls,
   ];
 }
