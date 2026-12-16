@@ -92,6 +92,9 @@ export function Hero() {
             <LinkButton href={resumeSrc} download variant="primary">
               <Download size={16} /> Download resume
             </LinkButton>
+            <LinkButton href="/resume" variant="secondary">
+              View resume
+            </LinkButton>
             <LinkButton href="#contact" variant="secondary">
               Hire me
             </LinkButton>

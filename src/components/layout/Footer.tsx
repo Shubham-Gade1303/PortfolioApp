@@ -11,7 +11,7 @@ const ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border)] px-6 py-12">
+    <footer className="site-footer border-t border-[var(--color-border)] px-6 py-12 print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <p className="font-mono text-sm font-semibold">{SITE.name}</p>
@@ -45,7 +45,7 @@ export function Footer() {
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`/${link.href}`}
                   className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                 >
                   {link.label}
