@@ -64,12 +64,13 @@ export function Contact() {
       if (!res.ok) {
         throw new Error(typeof result.error === "string" ? result.error : "Unable to send your message.");
       }
+      if (result.delivered !== true) {
+        setStatus("error");
+        setStatusMessage("The contact email service is not configured yet. Please email me directly.");
+        return;
+      }
       setStatus("success");
-      setStatusMessage(
-        result.delivered
-          ? "Thanks for reaching out — I’ll get back to you soon."
-          : "The contact email service is not configured yet. Please email me directly."
-      );
+      setStatusMessage("Thanks for reaching out — I’ll get back to you soon.");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
       setStatus("error");

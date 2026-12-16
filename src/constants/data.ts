@@ -108,10 +108,6 @@ export const PROJECTS: Project[] = [
       "React dashboards, input validation and global exception handling",
     ],
     architecture: "Layered backend architecture using Controller, Service, Repository, Entity and DTO components.",
-    contribution: [
-      "Implemented student lifecycle workflows and role-based access control.",
-      "Integrated React dashboards with backend REST APIs.",
-    ],
     backendGithub: "https://github.com/Shubham-Gade1303/school-erp-backend",
     frontendGithub: "https://github.com/Shubham-Gade1303/school-erp-frontend",
     featured: true,
@@ -131,10 +127,6 @@ export const PROJECTS: Project[] = [
       "Inventory management, REST API integration and CRUD operations",
       "Backend deployment on Railway and frontend deployment on Vercel",
       "GitHub CI/CD integration",
-    ],
-    contribution: [
-      "Developed REST API and database-backed features for orders and inventory.",
-      "Integrated the frontend with backend APIs and tested CRUD flows.",
     ],
     featured: true,
   },
