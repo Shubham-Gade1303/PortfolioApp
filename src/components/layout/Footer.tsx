@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
-import { NAV_LINKS, SITE, SOCIAL_LINKS } from "@/constants/data";
+import { FOOTER_LINKS, SITE, SOCIAL_LINKS } from "@/constants/data";
 
 const ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
   Github: FaGithub,
@@ -42,10 +42,10 @@ export function Footer() {
             Quick links
           </p>
           <ul className="mt-3 grid grid-cols-2 gap-2 gap-x-8">
-            {NAV_LINKS.map((link) => (
+            {FOOTER_LINKS.map((link) => (
               <li key={link.href}>
                 <a
-                  href={`/${link.href}`}
+                  href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                   className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                 >
                   {link.label}

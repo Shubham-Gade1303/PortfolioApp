@@ -158,7 +158,7 @@ export function AnimatedCard({
       variants={scaleUp}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, delay, ease: easeOut }}
-      whileHover={{ y: -6, scale: 1.01, boxShadow: "0 20px 45px rgba(2,8,23,0.25)" }}
+      whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.005, boxShadow: "0 20px 45px rgba(2,8,23,0.25)" }}
     >
       {children}
     </motion.div>

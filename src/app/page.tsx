@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -10,13 +12,18 @@ import { Certifications } from "@/components/sections/Certifications";
 import { Services } from "@/components/sections/Services";
 import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
+import { RESUME_PDF_PATH } from "@/constants/data";
 
 export default function Home() {
+  const resumeAvailable = existsSync(
+    path.join(process.cwd(), "public", RESUME_PDF_PATH.slice(1))
+  );
+
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero resumeAvailable={resumeAvailable} />
         <About />
         <Skills />
         <Projects />

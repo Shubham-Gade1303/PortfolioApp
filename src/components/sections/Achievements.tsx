@@ -1,41 +1,31 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { Award, CalendarCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { useCountUp } from "@/hooks/useCountUp";
-import { ACHIEVEMENTS } from "@/constants/data";
-
-function Counter({ value, suffix }: { value: number; suffix?: string }) {
-  const [active, setActive] = useState(false);
-  const count = useCountUp(value, active);
-
-  return (
-    <motion.span
-      onViewportEnter={() => setActive(true)}
-      viewport={{ once: true }}
-      className="font-[family-name:var(--font-display)] text-4xl font-semibold text-gradient sm:text-5xl"
-    >
-      {count}
-      {suffix}
-    </motion.span>
-  );
-}
+import { HIGHLIGHTS } from "@/constants/data";
 
 export function Achievements() {
+  const icons = [CalendarCheck, Award];
+
   return (
     <section id="achievements" className="py-24">
       <Container>
-        <SectionHeading index="08." label="achievements" title="Numbers so far" />
+        <SectionHeading index="08." label="highlights" title="Career highlights" />
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {ACHIEVEMENTS.map((item) => (
-            <div key={item.label} className="glass-panel rounded-2xl p-6 text-center">
-              <Counter value={item.value} suffix={item.suffix} />
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">{item.label}</p>
-            </div>
-          ))}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {HIGHLIGHTS.map((item, index) => {
+            const Icon = icons[index];
+            return (
+              <article key={item.label} className="glass-panel flex min-w-0 items-start gap-4 rounded-2xl p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/15 text-[var(--color-primary)]">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-semibold">{item.label}</h3>
+                  <p className="mt-1 text-sm text-[var(--color-text-muted)]">{item.detail}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>

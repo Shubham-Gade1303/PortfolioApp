@@ -8,17 +8,17 @@ const CARDS = [
   {
     icon: GraduationCap,
     title: "Education",
-    text: "B.E. in Computer Engineering, with coursework spanning data structures, algorithms, and database systems.",
-  },
-  {
-    icon: Target,
-    title: "Objective",
-    text: "Looking for a Trainee Java Developer role where I can build production systems and keep learning fast.",
+    text: "B.Tech in Computer Science and Engineering · DBATU University · 2021–2025",
   },
   {
     icon: Code2,
-    title: "Approach",
-    text: "I like writing code that's easy to read six months later — clear naming, small methods, tested edge cases.",
+    title: "Experience",
+    text: "Six-month software development internship and freelance web development experience.",
+  },
+  {
+    icon: Target,
+    title: "Career Objective",
+    text: "Looking for Java Developer, Backend Developer and Full Stack Developer opportunities.",
   },
 ];
 
@@ -29,8 +29,8 @@ export function About() {
         <SectionHeading
           index="01."
           label="about"
-          title="A developer who reads the stack trace before Googling it"
-          description="Computer Engineering graduate focused on Java and the Spring ecosystem, with a working comfort across the frontend stack too."
+          title="About me"
+          description="I am Shubham Gade, a B.Tech Computer Science and Engineering graduate with a strong interest in Java backend development and full-stack web applications. I have hands-on experience developing applications using Java, Spring Boot, Hibernate, React.js and MySQL. During my six-month internship and freelance work, I worked on REST APIs, database integration, debugging and responsive user interfaces. I am also exploring Generative AI, Retrieval-Augmented Generation and AI integration with Java applications."
         />
 
         <AnimatedSection className="grid gap-5 sm:grid-cols-3" stagger={0.08}>

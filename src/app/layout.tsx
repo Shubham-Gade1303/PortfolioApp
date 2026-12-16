@@ -11,15 +11,13 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { ScrollProgressBar } from "@/components/layout/ScrollProgressBar";
 import { BackToTop } from "@/components/layout/BackToTop";
-import { LoadingScreen } from "@/components/layout/LoadingScreen";
-import { SITE } from "@/constants/data";
-
-const siteUrl = "https://shubhampatil.dev";
+import { PROFILE_IMAGE_PATH, SITE, SITE_URL } from "@/constants/data";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: `${SITE.name} — ${SITE.role}`,
   description: SITE.tagline,
+  alternates: { canonical: "/" },
   keywords: [
     "Java Developer",
     "Full Stack Developer",
@@ -31,14 +29,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SITE.name} — ${SITE.role}`,
     description: SITE.tagline,
-    url: siteUrl,
+    url: SITE_URL,
     siteName: SITE.name,
     type: "website",
+    images: [PROFILE_IMAGE_PATH],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.role}`,
     description: SITE.tagline,
+    images: [PROFILE_IMAGE_PATH],
   },
   robots: {
     index: true,
@@ -55,8 +55,31 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <ThemeProvider>
-          <LoadingScreen />
           <ScrollProgressBar />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: SITE.name,
+                jobTitle: SITE.role,
+                email: SITE.email,
+                telephone: SITE.phone,
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Pune",
+                  addressRegion: "Maharashtra",
+                  addressCountry: "IN",
+                },
+                url: SITE_URL,
+                sameAs: [
+                  "https://github.com/Shubham-Gade1303",
+                  "https://linkedin.com/in/shubham-gade-a79905256",
+                ],
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
           {children}
           <BackToTop />
         </ThemeProvider>

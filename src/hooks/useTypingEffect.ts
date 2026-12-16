@@ -18,8 +18,20 @@ export function useTypingEffect({
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs the OS motion preference after hydration
+    setReducedMotion(preference.matches);
+    const updatePreference = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
     const currentWord = words[wordIndex % words.length];
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -40,7 +52,7 @@ export function useTypingEffect({
     }
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration]);
+  }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration, reducedMotion]);
 
-  return text;
+  return reducedMotion ? words[0] : text;
 }

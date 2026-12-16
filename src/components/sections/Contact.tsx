@@ -1,39 +1,83 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { AnimatedCard, AnimatedText } from "@/components/ui/AnimationSystem";
+import { AnimatedCard } from "@/components/ui/AnimationSystem";
 import { SITE } from "@/constants/data";
 
 type Status = "idle" | "loading" | "success" | "error";
+type ContactField = "name" | "email" | "subject" | "message";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, string>>>({});
+  const submissionLock = useRef(false);
 
   const handleChange = (field: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  ) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (status === "error") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (submissionLock.current) return;
+
+    const email = form.email.trim();
+    const errors: Partial<Record<ContactField, string>> = {};
+    if (!form.name.trim()) errors.name = "Enter your name.";
+    if (!email) errors.email = "Enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = "Enter a valid email address.";
+    }
+    if (!form.message.trim()) errors.message = "Enter a message.";
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setStatus("error");
+      setStatusMessage("Please correct the highlighted fields.");
+      return;
+    }
+    setFieldErrors({});
+
+    submissionLock.current = true;
     setStatus("loading");
+    setStatusMessage("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, name: form.name.trim(), email }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(typeof result.error === "string" ? result.error : "Unable to send your message.");
+      }
       setStatus("success");
+      setStatusMessage(
+        result.delivered
+          ? "Thanks for reaching out — I’ll get back to you soon."
+          : "The contact email service is not configured yet. Please email me directly."
+      );
       setForm({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setStatus("idle"), 4000);
-    } catch {
+    } catch (error) {
       setStatus("error");
+      setStatusMessage(
+        error instanceof Error ? error.message : "Something went wrong. Please try again or email me directly."
+      );
+    } finally {
+      submissionLock.current = false;
     }
   };
 
@@ -44,34 +88,34 @@ export function Contact() {
           index="09."
           label="contact"
           title="Let's build something"
-          description="Open to Trainee Java Developer roles and freelance full-stack work. I usually reply within a day."
+          description="Open to Java Developer, Spring Boot Developer, Backend Developer and Java Full Stack Developer opportunities."
         />
 
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="space-y-5">
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="min-w-0 space-y-5">
             <AnimatedCard delay={0.05} className="glass-panel flex items-center gap-4 rounded-2xl p-5">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary)]/15 text-[var(--color-primary)]">
                 <Mail size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono text-xs text-[var(--color-text-muted)]">Email</p>
-                <p className="text-sm">{SITE.email}</p>
+                <a className="block break-all text-sm" href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </div>
             </AnimatedCard>
             <AnimatedCard delay={0.12} className="glass-panel flex items-center gap-4 rounded-2xl p-5">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-secondary)]/15 text-[var(--color-secondary)]">
                 <MapPin size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono text-xs text-[var(--color-text-muted)]">Location</p>
                 <p className="text-sm">{SITE.location}</p>
               </div>
             </AnimatedCard>
           </div>
 
-          <AnimatedCard delay={0.1} className="glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-8">
-            <form onSubmit={handleSubmit}>
-            <div className="grid gap-5 sm:grid-cols-2">
+          <AnimatedCard delay={0.1} className="glass-panel relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-8">
+            <form noValidate onSubmit={handleSubmit} className="min-w-0">
+            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="sm:col-span-1">
                 <label htmlFor="name" className="mb-1.5 block font-mono text-xs text-[var(--color-text-muted)]">
                   Name
@@ -81,9 +125,13 @@ export function Contact() {
                   required
                   value={form.name}
                   onChange={handleChange("name")}
-                  className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
+                  autoComplete="name"
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? "name-error" : undefined}
+                  className="box-border min-w-0 w-full max-w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
                   placeholder="Your name"
                 />
+                {fieldErrors.name && <p id="name-error" className="mt-1 text-xs text-red-400">{fieldErrors.name}</p>}
               </div>
               <div className="sm:col-span-1">
                 <label htmlFor="email" className="mb-1.5 block font-mono text-xs text-[var(--color-text-muted)]">
@@ -95,9 +143,13 @@ export function Contact() {
                   required
                   value={form.email}
                   onChange={handleChange("email")}
-                  className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
+                  autoComplete="email"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                  className="box-border min-w-0 w-full max-w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
                   placeholder="you@example.com"
                 />
+                {fieldErrors.email && <p id="email-error" className="mt-1 text-xs text-red-400">{fieldErrors.email}</p>}
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="subject" className="mb-1.5 block font-mono text-xs text-[var(--color-text-muted)]">
@@ -107,7 +159,7 @@ export function Contact() {
                   id="subject"
                   value={form.subject}
                   onChange={handleChange("subject")}
-                  className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
+                  className="box-border min-w-0 w-full max-w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
                   placeholder="What's this about?"
                 />
               </div>
@@ -121,15 +173,19 @@ export function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={handleChange("message")}
-                  className="w-full resize-none rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={fieldErrors.message ? "message-error" : undefined}
+                  className="box-border min-w-0 w-full max-w-full resize-y rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-primary)]"
                   placeholder="Tell me a bit about the role or project..."
                 />
+                {fieldErrors.message && <p id="message-error" className="mt-1 text-xs text-red-400">{fieldErrors.message}</p>}
               </div>
             </div>
 
             <Button
               type="submit"
-              disabled={status === "loading"}
+              disabled={status === "loading" || status === "success"}
+              aria-busy={status === "loading"}
               className="mt-6 w-full sm:w-auto"
             >
               <Send size={15} />
@@ -137,33 +193,21 @@ export function Contact() {
             </Button>
 
             {status === "error" && (
-              <p className="mt-3 text-sm text-red-400">
-                Something went wrong. Please try again or email me directly.
-              </p>
+              <p className="mt-3 text-sm text-red-400" role="alert">{statusMessage}</p>
             )}
 
             <AnimatePresence>
               {status === "success" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
+                <motion.p
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-[var(--color-bg)]/95 backdrop-blur-sm"
+                  className="mt-4 flex items-start gap-2 text-sm text-[var(--color-accent)]"
+                  role="status"
                 >
-                  <motion.div
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  >
-                    <CheckCircle2 className="text-[var(--color-accent)]" size={48} />
-                  </motion.div>
-                  <p className="font-[family-name:var(--font-display)] text-lg font-medium">
-                    Message sent
-                  </p>
-                  <p className="text-sm text-[var(--color-text-muted)]">
-                    Thanks for reaching out — I&apos;ll get back to you soon.
-                  </p>
-                </motion.div>
+                  <CheckCircle2 className="mt-0.5 shrink-0" size={17} />
+                  <span>{statusMessage}</span>
+                </motion.p>
               )}
             </AnimatePresence>
             </form>

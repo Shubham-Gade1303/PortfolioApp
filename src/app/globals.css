@@ -507,3 +507,354 @@ html:not(.light) .resume-page {
     line-height: 1.4 !important;
   }
 }
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.resume-sheet {
+  --resume-panel: #ffffff;
+  --resume-ink: #0f172a;
+  --resume-muted: #475569;
+  --resume-border: #dbe3ec;
+  --resume-accent: #2563eb;
+  --resume-soft: #eff6ff;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #dbe3ec;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 18px 48px rgba(2, 8, 23, 0.18);
+}
+
+.resume-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.25rem;
+  border-bottom: 2px solid #1e3a5f;
+  padding: 2rem 2.25rem 1.5rem;
+  color: #0f172a;
+}
+
+.resume-profile-image {
+  height: 5.5rem;
+  width: 5.5rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 2px solid #dbe3ec;
+  object-fit: cover;
+}
+
+.resume-contact-list {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  color: #475569;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.resume-contact-list li {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.resume-contact-list li svg {
+  flex: 0 0 auto;
+  color: #2563eb;
+}
+
+.resume-contact-list a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #bfdbfe;
+  text-underline-offset: 2px;
+}
+
+.resume-content {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem 2.25rem 2rem;
+}
+
+.resume-content .resume-section {
+  min-width: 0;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1.35rem;
+}
+
+.resume-content .resume-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.resume-content .resume-section > .mb-4 {
+  margin-bottom: 0.7rem;
+}
+
+.resume-content .resume-section h2 {
+  color: #1e3a5f;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.resume-content .resume-section-icon {
+  height: 1.9rem;
+  width: 1.9rem;
+  border-radius: 0.55rem;
+}
+
+.resume-experience-item {
+  min-width: 0;
+}
+
+.resume-experience-item + .resume-experience-item {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.resume-experience-item li,
+.resume-project-card li {
+  overflow-wrap: anywhere;
+}
+
+.resume-entry-card {
+  min-width: 0;
+  border-left: 2px solid #2563eb;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  color: #0f172a;
+  break-inside: avoid-page;
+}
+
+.resume-project-card {
+  min-width: 0;
+  border: 1px solid #dbe3ec;
+  border-radius: 0.8rem;
+  background: #f8fafc;
+  padding: 1rem;
+  color: #0f172a;
+  box-shadow: none;
+}
+
+.resume-project-link,
+.resume-action-secondary,
+.resume-detail-link {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--resume-border, #dbe3ec);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  color: var(--resume-accent, #2563eb);
+  font-size: 0.78rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.resume-action-secondary:hover,
+.resume-detail-link:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.resume-page {
+  overflow-x: clip;
+}
+
+.project-action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.project-action:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.project-action-primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: white;
+}
+
+.project-action-primary:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.project-dialog {
+  width: min(94vw, 46rem);
+  max-width: calc(100vw - 1.5rem);
+  max-height: min(88vh, 52rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-bg-raised);
+  color: var(--color-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+.project-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.project-dialog-content {
+  padding: 1.25rem;
+}
+
+.resume-page-toolbar {
+  color: var(--resume-ink);
+}
+
+.resume-action-secondary {
+  background: var(--resume-panel);
+  color: var(--resume-ink);
+}
+
+@media (max-width: 639px) {
+  .resume-header {
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.2rem;
+  }
+
+  .resume-profile-image {
+    height: 4.25rem;
+    width: 4.25rem;
+  }
+
+  .resume-contact-list {
+    gap: 0.4rem 0.75rem;
+  }
+
+  .resume-content {
+    gap: 1.2rem;
+    padding: 1.2rem;
+  }
+
+  .project-dialog-content {
+    padding: 1rem;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .site-navbar,
+  .site-footer,
+  .resume-page-toolbar,
+  .resume-actions,
+  .fixed {
+    display: none !important;
+  }
+
+  .resume-page {
+    min-height: 0;
+    overflow: visible;
+    background: #ffffff !important;
+  }
+
+  .resume-page-inner {
+    width: 100%;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    --resume-panel: #ffffff;
+    --resume-ink: #0f172a;
+    --resume-muted: #334155;
+    --resume-border: #cbd5e1;
+    --resume-accent: #1e3a5f;
+    --resume-soft: #f1f5f9;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #0f172a !important;
+  }
+
+  .resume-header {
+    gap: 0.9rem;
+    padding: 0 0 0.8rem;
+  }
+
+  .resume-profile-image {
+    height: 4.5rem;
+    width: 4.5rem;
+  }
+
+  .resume-content {
+    gap: 0.7rem;
+    padding: 0.8rem 0 0;
+  }
+
+  .resume-content .resume-section {
+    padding-bottom: 0.65rem;
+  }
+
+  .resume-content .resume-section-icon {
+    display: none;
+  }
+
+  .resume-content .resume-section > .mb-4 {
+    margin-bottom: 0.4rem;
+  }
+
+  .resume-content .resume-section h2 {
+    font-size: 11pt;
+  }
+
+  .resume-project-card,
+  .resume-entry-card,
+  .resume-experience-item {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .resume-project-card {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    padding: 0.6rem;
+  }
+
+  .resume-page *,
+  .resume-page *::before,
+  .resume-page *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .project-dialog {
+    display: none !important;
+  }
+}

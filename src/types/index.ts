@@ -1,12 +1,12 @@
 export interface SkillItem {
   name: string;
-  level: number; // 0-100
 }
 
 export interface SkillCategory {
   title: string;
   icon: string; // lucide icon name
   skills: SkillItem[];
+  exploring?: boolean;
 }
 
 export interface Project {
@@ -14,19 +14,26 @@ export interface Project {
   name: string;
   tagline: string;
   description: string;
-  image: string;
+  problem?: string;
   techStack: string[];
   features: string[];
+  duration?: string;
+  context?: string;
+  architecture?: string;
+  contribution?: string[];
+  screenshots?: string[];
   github?: string;
+  frontendGithub?: string;
+  backendGithub?: string;
   live?: string;
   featured?: boolean;
 }
 
 export interface ExperienceItem {
   role: string;
-  organization: string;
-  period: string;
-  location: string;
+  organization?: string;
+  period?: string;
+  location?: string;
   points: string[];
 }
 
@@ -34,13 +41,15 @@ export interface EducationItem {
   degree: string;
   institution: string;
   period: string;
-  score: string;
+  score?: string;
 }
 
 export interface Certification {
   name: string;
   issuer: string;
-  year: string;
+  year?: string;
+  validity?: string;
+  skills?: string[];
   credentialUrl?: string;
 }
 
@@ -50,10 +59,9 @@ export interface ServiceItem {
   icon: string;
 }
 
-export interface Achievement {
+export interface Highlight {
   label: string;
-  value: number;
-  suffix?: string;
+  detail: string;
 }
 
 export interface SocialLink {

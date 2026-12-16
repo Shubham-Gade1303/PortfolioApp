@@ -11,7 +11,7 @@ export function Certifications() {
       <Container>
         <SectionHeading index="06." label="certifications" title="Certifications" />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2">
           {CERTIFICATIONS.map((cert, i) => (
             <RevealOnScroll key={cert.name} delay={(i % 4) * 0.08}>
               <GlassCard className="h-full">
@@ -20,7 +20,18 @@ export function Certifications() {
                   {cert.name}
                 </h3>
                 <p className="mt-1 text-sm text-[var(--color-text-muted)]">{cert.issuer}</p>
-                <p className="mt-2 font-mono text-xs text-[var(--color-text-muted)]">{cert.year}</p>
+                {cert.validity && (
+                  <p className="mt-2 font-mono text-xs text-[var(--color-text-muted)]">{cert.validity}</p>
+                )}
+                {cert.skills && (
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {cert.skills.map((skill) => (
+                      <li key={skill} className="rounded-full border border-[var(--color-border)] px-2.5 py-1 text-[10px] text-[var(--color-text-muted)]">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </GlassCard>
             </RevealOnScroll>
           ))}

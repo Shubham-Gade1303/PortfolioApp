@@ -4,9 +4,22 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, subject, message } = await req.json();
 
-    if (!name || !email || !message) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof message !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !message.trim()
+    ) {
       return NextResponse.json(
         { error: "Name, email, and message are required." },
+        { status: 400 }
+      );
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return NextResponse.json(
+        { error: "Please provide a valid email address." },
         { status: 400 }
       );
     }
@@ -17,12 +30,6 @@ export async function POST(req: NextRequest) {
     // If Resend isn't configured yet, accept the submission without sending
     // an email so the form still works in local development / demos.
     if (!apiKey || !toEmail) {
-      console.log("Contact form submission (Resend not configured):", {
-        name,
-        email,
-        subject,
-        message,
-      });
       return NextResponse.json({ ok: true, delivered: false });
     }
 
