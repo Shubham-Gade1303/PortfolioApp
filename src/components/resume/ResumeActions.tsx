@@ -11,7 +11,7 @@ export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolea
         <ArrowLeft size={17} aria-hidden="true" />
         Back to Portfolio
       </Link>
-      {downloadAvailable ? (
+      {downloadAvailable && (
         <a
           href={SITE.resumeUrl}
           download
@@ -20,16 +20,6 @@ export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolea
           <Download size={17} aria-hidden="true" />
           Download resume
         </a>
-      ) : (
-        <button
-          type="button"
-          disabled
-          title="Add the original PDF to public/resume.pdf to enable downloads."
-          className="inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-[var(--resume-border)] bg-[var(--resume-panel)] px-5 py-2.5 text-sm font-semibold text-[var(--resume-muted)] opacity-75"
-        >
-          <Download size={17} aria-hidden="true" />
-          PDF not available
-        </button>
       )}
       <button
         type="button"
@@ -41,7 +31,8 @@ export function ResumeActions({ downloadAvailable }: { downloadAvailable: boolea
       </button>
       {!downloadAvailable && (
         <p className="basis-full text-xs text-[var(--resume-muted)]">
-          Add the original PDF at <code className="break-all">public/resume.pdf</code> to enable downloads.
+          PDF download is unavailable until the original file is added at{" "}
+          <code className="break-all">public/resume.pdf</code>.
         </p>
       )}
       <a href={`mailto:${SITE.email}`} className="resume-action-secondary">

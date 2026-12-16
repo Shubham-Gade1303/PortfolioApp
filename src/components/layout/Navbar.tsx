@@ -23,22 +23,8 @@ export function Navbar() {
   const linkHref = (href: string) =>
     href.startsWith("#") && !isHome ? `/${href}` : href;
 
-  const handleNavigation = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
+  const handleNavigation = () => {
     setOpen(false);
-
-    if (!isHome || !href.startsWith("#")) return;
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
-
-    event.preventDefault();
-    window.history.pushState(null, "", href);
-    target.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start",
-    });
   };
 
   const renderLinks = (mobile = false) =>
@@ -53,7 +39,7 @@ export function Navbar() {
           <a
             href={linkHref(link.href)}
             aria-current={active ? (link.href === "/resume" ? "page" : "location") : undefined}
-            onClick={(event) => handleNavigation(event, link.href)}
+            onClick={handleNavigation}
             className={cn(
               mobile
                 ? "block rounded-lg px-3 py-2.5 font-mono text-sm transition-colors hover:bg-[var(--color-bg-elevated)]"
@@ -77,7 +63,7 @@ export function Navbar() {
       >
         <a
           href={isHome ? "#home" : "/#home"}
-          onClick={(event) => handleNavigation(event, "#home")}
+          onClick={handleNavigation}
           className="shrink-0 font-mono text-sm font-semibold"
         >
           {SITE.name}

@@ -15,14 +15,13 @@ import { ResumeSummary } from "@/components/resume/ResumeSummary";
 import { PROFILE_IMAGE_PATH, RESUME_PDF_PATH, SITE, SITE_URL } from "@/constants/data";
 
 export const metadata: Metadata = {
-  title: "Shubham Gade | Java Full Stack Developer",
+  title: `${SITE.name} | ${SITE.role}`,
   description:
-    "Resume of Shubham Gade, Java Full Stack Developer experienced in Java, Spring Boot, React.js and REST API development.",
+    `Resume of ${SITE.name}, ${SITE.role} experienced in Java, Spring Boot, React.js and REST API development.`,
   alternates: { canonical: `${SITE_URL}/resume` },
   openGraph: {
-    title: "Shubham Gade | Java Full Stack Developer",
-    description:
-      "Resume of Shubham Gade, Java Full Stack Developer experienced in Java, Spring Boot, React.js and REST API development.",
+    title: `${SITE.name} | ${SITE.role}`,
+    description: `Resume of ${SITE.name}, ${SITE.role} experienced in Java, Spring Boot, React.js and REST API development.`,
     url: `${SITE_URL}/resume`,
     siteName: SITE.name,
     type: "profile",
@@ -30,9 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shubham Gade | Java Full Stack Developer",
-    description:
-      "Resume of Shubham Gade, Java Full Stack Developer experienced in Java, Spring Boot, React.js and REST API development.",
+    title: `${SITE.name} | ${SITE.role}`,
+    description: `Resume of ${SITE.name}, ${SITE.role} experienced in Java, Spring Boot, React.js and REST API development.`,
     images: [PROFILE_IMAGE_PATH],
   },
 };
