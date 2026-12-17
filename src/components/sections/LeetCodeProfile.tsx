@@ -20,9 +20,8 @@ export function LeetCodeProfile() {
           <div className="min-w-0 flex-1">
             <h3 className="font-semibold">Coding profile</h3>
             <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-              Automated access to LeetCode profile data is unavailable. The handle
-              linked in the portfolio differs from the one listed in the resume,
-              so no problem counts or ratings are shown.
+              Automated access to LeetCode profile data is unavailable, so no
+              problem counts or ratings are shown.
             </p>
           </div>
           <a

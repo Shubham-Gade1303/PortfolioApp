@@ -13,8 +13,8 @@ import type {
 export const SITE_URL = "https://portfolio-app-one-rose.vercel.app";
 export const RESUME_PDF_PATH = "/resume.pdf";
 export const PROFILE_IMAGE_PATH = "/profile.png";
-export const PORTFOLIO_LEETCODE_URL = "https://leetcode.com/u/Shubham-Gade1303/";
-export const RESUME_LEETCODE_URL = "https://leetcode.com/u/evofox13";
+export const PORTFOLIO_LEETCODE_URL = "https://leetcode.com/u/evofox_13/";
+export const RESUME_LEETCODE_URL = "https://leetcode.com/u/evofox_13/";
 export const GITHUB_USERNAME = "Shubham-Gade1303";
 
 export const SITE = {
